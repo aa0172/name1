@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="search-filters">
+    <h2>Выберите фильтры</h2>
+    <form method="GET">
+        <div class="filter-group">
+            <label>Выберите район</label>
+            <select name="district">
+                <option value="">Все районы</option>
+                {% for value, name in districts %}
+                    <option value="{{ value }}" {% if request.GET.district == value %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Выберите интерес</label>
+            <select name="interest">
+                <option value="">Все интересы</option>
+                {% for value, name in interests %}
+                    <option value="{{ value }}" {% if request.GET.interest == value %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label>Выберите возраст</label>
+            <select name="age_group">
+                <option value="">Все возрасты</option>
+                {% for value, name in age_groups %}
+                    <option value="{{ value }}" {% if request.GET.age_group == value %}selected{% endif %}>{{ name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Поиск</button>
+    </form>
+</div>
+
+<div class="results">
+    <h2>Найдено пользователей: {{ profiles.count }}</h2>
+    {% for profile in profiles %}
+        <div class="profile-card">
+            <h3>{{ profile.user.username }}</h3>
+            <p>Район: {{ profile.get_district_display }}</p>
+            <p>Интересы: {{ profile.get_interests_display }}</p>
+            <p>Возраст: {{ profile.get_age_group_display }}</p>
+            {% if profile.bio %}
+                <p>О себе: {{ profile.bio }}</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>Пользователи не найдены</p>
+    {% endfor %}
+</div>
+{% endblock %}
